@@ -1,0 +1,5 @@
+AGENT Worker;
+TASK Prepare WITH Worker;
+TASK Publish WITH Worker DEPENDS (Prepare);
+
+RUN Publish;

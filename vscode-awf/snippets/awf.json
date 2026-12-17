@@ -1,0 +1,76 @@
+{
+  "Agent declaration": {
+    "prefix": "agent",
+    "body": ["AGENT ${1:Researcher} ROLE \"${2:Web Search}\";"],
+    "description": "Declare an agent with an optional role."
+  },
+  "Task declaration": {
+    "prefix": "task",
+    "body": ["TASK ${1:Search} WITH ${2:Researcher};"],
+    "description": "Declare a task bound to an agent."
+  },
+  "Task with dependency and retry": {
+    "prefix": "taskdep",
+    "body": [
+      "TASK ${1:Draft} WITH ${2:Writer} DEPENDS (${3:Search}) RETRY ${4:2};"
+    ],
+    "description": "Declare a task with a dependency and a retry budget."
+  },
+  "After success hook": {
+    "prefix": "afters",
+    "body": [
+      "AFTER ${1:Search} SUCCESS {",
+      "    ${2:PRINT(\"done\");}",
+      "}"
+    ],
+    "description": "Run a block when a task succeeds."
+  },
+  "After failure hook": {
+    "prefix": "afterf",
+    "body": [
+      "AFTER ${1:Search} FAILURE {",
+      "    ${2:PRINT(\"failed\");}",
+      "}"
+    ],
+    "description": "Run a block when a task fails."
+  },
+  "Execute workflow": {
+    "prefix": "exec",
+    "body": ["EXECUTE WORKFLOW;"],
+    "description": "Execute every declared task in dependency order."
+  },
+  "Run one task": {
+    "prefix": "run",
+    "body": ["RUN ${1:Search};"],
+    "description": "Run a single task explicitly."
+  },
+  "Let with type": {
+    "prefix": "let",
+    "body": ["LET ${1:counter} : ${2|NUMBER,STRING,BOOLEAN|} = ${3:0};"],
+    "description": "Declare a typed variable."
+  },
+  "Function": {
+    "prefix": "fun",
+    "body": [
+      "FUNCTION ${1:name}(${2:value} : ${3|NUMBER,STRING,BOOLEAN|}) {",
+      "    ${4:RETURN ${2:value};}",
+      "}"
+    ],
+    "description": "Declare a function."
+  },
+  "If": {
+    "prefix": "if",
+    "body": ["IF (${1:condition}) {", "    ${2:PRINT(1);}", "}"],
+    "description": "Conditional block."
+  },
+  "While": {
+    "prefix": "while",
+    "body": ["WHILE (${1:condition}) {", "    ${2:SET i = i + 1;}", "}"],
+    "description": "While loop."
+  },
+  "Repeat": {
+    "prefix": "repeat",
+    "body": ["REPEAT (${1:3}) {", "    ${2:PRINT(\"tick\");}", "}"],
+    "description": "Counted loop."
+  }
+}

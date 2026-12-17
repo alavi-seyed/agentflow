@@ -1,0 +1,49 @@
+{
+  "name": "agentflow-awf",
+  "displayName": "AgentFlow (.awf)",
+  "description": "Syntax highlighting, bracket matching and snippets for the AgentFlow agent-workflow DSL.",
+  "version": "0.1.0",
+  "publisher": "agentflow-team",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "agentflow",
+    "awf",
+    "dsl",
+    "workflow",
+    "agents"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "awf",
+        "aliases": [
+          "AgentFlow",
+          "awf"
+        ],
+        "extensions": [
+          ".awf"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "awf",
+        "scopeName": "source.awf",
+        "path": "./syntaxes/awf.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "awf",
+        "path": "./snippets/awf.json"
+      }
+    ]
+  }
+}

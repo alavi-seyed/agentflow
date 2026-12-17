@@ -1,0 +1,6 @@
+// Runtime error demo: division by zero (E-RUN-01)
+
+LET numerator : NUMBER = 42;
+LET denominator : NUMBER = 3 - 3;
+LET ratio : NUMBER = numerator / denominator;
+PRINT(ratio);

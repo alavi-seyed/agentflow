@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>گزارش نهایی پروژه AgentFlow</title>
+<style>
+  @font-face { font-family: "Nazanin"; src: url("fonts/NPINazaninBook.ttf"); font-weight: 400; }
+  @font-face { font-family: "Nazanin"; src: url("fonts/NPINazaninBookBold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Titr"; src: url("fonts/NPINazaninTitr.ttf"); font-weight: 400; }
+
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Nazanin", serif;
+    font-size: 11.6pt;
+    line-height: 1.85;
+    color: #1b1b22;
+    margin: 0 auto;
+    max-width: 178mm;
+    overflow-x: hidden;
+    text-align: justify;
+  }
+  html { max-width: 100%; overflow-x: hidden; }
+  h1, h2, h3 { font-family: "Titr", "Nazanin", serif; line-height: 1.5; color: #241a4d; margin: 0; }
+  h2 { font-size: 15pt; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #241a4d; }
+  h3 { font-size: 12.5pt; margin: 16px 0 6px; color: #3b2a7a; }
+  p { margin: 0 0 9px; }
+  ul, ol { margin: 0 0 10px; padding-right: 20px; }
+  li { margin-bottom: 4px; }
+
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; text-align: center; }
+  .cover .kicker { font-size: 12pt; color: #6b6485; letter-spacing: 1px; }
+  .cover h1 { font-size: 40pt; margin: 12px 0 4px; }
+  .cover .sub { font-size: 16pt; color: #3b2a7a; font-family: "Titr"; }
+  .cover .rule { width: 90px; height: 4px; background: #241a4d; margin: 22px auto; }
+  .cover .meta { font-size: 12pt; line-height: 2.4; margin-top: 26px; }
+  .cover .meta b { color: #241a4d; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 10.4pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #c9c5dc; padding: 5px 7px; vertical-align: top; text-align: right; }
+  th { background: #efedf7; font-weight: 700; }
+  td code, p code, li code { font-family: Consolas, monospace; font-size: 9.6pt; direction: ltr; unicode-bidi: embed; background: #f4f4f8; padding: 1px 4px; border-radius: 3px; }
+
+  pre {
+    direction: ltr; text-align: left; unicode-bidi: isolate;
+    font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.5;
+    background: #f7f7fb; border: 1px solid #d8d5e8; border-right: 3px solid #241a4d;
+    padding: 9px 12px; border-radius: 4px; overflow-wrap: break-word; white-space: pre-wrap;
+    margin: 8px 0 14px;
+  }
+  .note { background: #f6f4ff; border: 1px solid #cfc8ee; border-radius: 5px; padding: 9px 13px; margin: 10px 0; font-size: 10.8pt; }
+  .ok { color: #11643c; font-weight: 700; }
+  .bad { color: #8c1d1d; font-weight: 700; }
+  .pagebreak { page-break-before: always; }
+  .toc-list { list-style: none; padding: 0; }
+  .toc-list li { margin-bottom: 3px; font-size: 11.4pt; }
+  .toc-list .n { display: inline-block; width: 26px; color: #6b6485; }
+  footer { position: fixed; bottom: -12mm; left: 0; right: 0; font-size: 8.6pt; color: #8a84a0; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">دانشگاه · دانشکده مهندسی کامپیوتر</div>
+  <h1>AgentFlow</h1>
+  <div class="sub">یک زبان دامنه‌محور برای گردش‌کارهای چندعاملی</div>
+  <div class="rule"></div>
+  <div class="kicker">گزارش نهایی پروژه درس طراحی زبان‌های برنامه‌نویسی · نیمسال اول ۱۴۰۵</div>
+  <div class="meta">
+    <div><b>موضوع:</b> Agent Workflow DSL</div>
+    <div><b>نام رسمی زبان:</b> AgentFlow &nbsp;|&nbsp; <b>پسوند:</b> <code>.awf</code></div>
+    <div><b>اعضای گروه:</b> سید مهدی‌یار مسعودی علوی · محمدجواد ملک‌زاده · علیرضا اکبری</div>
+    <div><b>زبان پیاده‌سازی:</b> Python 3.11+</div>
+  </div>
+</div>
+
+<h2>فهرست مطالب</h2>
+<ul class="toc-list">
+  <li><span class="n">۱</span> چکیده</li>
+  <li><span class="n">۲</span> بیان مسئله و انگیزه</li>
+  <li><span class="n">۳</span> گرامر زبان</li>
+  <li><span class="n">۴</span> تحلیل واژگانی</li>
+  <li><span class="n">۵</span> مشخصات معنایی</li>
+  <li><span class="n">۶</span> مدل اجرا و موتور گردش‌کار</li>
+  <li><span class="n">۷</span> رده‌بندی کامل خطاها</li>
+  <li><span class="n">۸</span> معماری پیاده‌سازی</li>
+  <li><span class="n">۹</span> آزمون و شواهد اجرا</li>
+  <li><span class="n">۱۰</span> انطباق با صورت پروژه</li>
+  <li><span class="n">۱۱</span> افشای استفاده از هوش مصنوعی</li>
+  <li><span class="n">۱۲</span> محدودیت‌ها و کارهای آینده</li>
+</ul>
+
+<h2>۱. چکیده</h2>
+<p>
+این پروژه یک زبان دامنه‌محور کامل به نام <b>AgentFlow</b> با پسوند <code>.awf</code> است که برای تعریف، اعتبارسنجی ایستا و اجرای قطعی گردش‌کارهای چندعاملی طراحی شده است. زنجیره پیاده‌سازی واقعی است: متن خام به توکن تبدیل می‌شود، پارسر نزولی بازگشتی درخت نحوی می‌سازد، تحلیل‌گر معنایی جدول نماد و گراف وابستگی را می‌سازد و در نهایت مفسر پیمایش‌درخت برنامه را اجرا می‌کند.
+</p>
+<p>
+گرامر پایه بخش ۴ صورت پروژه بدون هیچ تغییری حفظ شده و تمام قابلیت‌های دامنه از راه قاعده <code>domain_statement</code> اضافه شده‌اند. در هیچ نقطه‌ای از پروژه از <code>eval()</code> یا <code>exec()</code> و هیچ کتابخانه پارسر یا لکسر بیرونی استفاده نشده است. نتیجه نهایی: ۱۱۳ تست خودکار سبز، صفر خطای <code>mypy --strict</code>، و پشتیبانی از ۲۵ کد خطای مستقل در چهار رده.
+</p>
+
+<div class="note">
+<b>سه عدد که کل پروژه را خلاصه می‌کند:</b> ۱۱۳ تست سبز · ۲۵ کد خطای مستقل · ۶ دستور دامنه (حداقل الزام استاد: ۴).
+</div>
+
+<h2>۲. بیان مسئله و انگیزه</h2>
+<p>
+در سامانه‌های گردش‌کار، مفاهیم اصلی «عامل»، «وظیفه»، «وابستگی» و «شرط اجرا» هستند. نوشتن چنین سامانه‌ای با زبان‌های عمومی مثل Python یا Java ممکن است، اما بیان مستقیم این مفاهیم در آن زبان‌ها خوانایی را پایین می‌آورد: کاربر باید برای تعریف یک گردش‌کار ساده، ده‌ها خط کد بنویسد و منطق دامنه بین جزئیات فنی گم شود.
+</p>
+<p>
+یک زبان دامنه‌محور همین مفاهیم را به سطح نحو می‌آورد. در AgentFlow تعریف یک گردش‌کار دو وظیفه‌ای، سه خط است:
+</p>
+<pre>AGENT Researcher ROLE "Web Search";
+TASK Search WITH Researcher;
+TASK Draft WITH Researcher DEPENDS (Search);
+EXECUTE WORKFLOW;</pre>
+<p>
+هدف پروژه صرفاً «طراحی نحو» نیست؛ مفسر باید واقعاً اجرا کند، خطاها را دقیق و قابل فهم گزارش کند، و برنامه‌های جدید را بدون تغییر یک خط کد مفسر بپذیرد.
+</p>
+
+<h2 class="pagebreak">۳. گرامر زبان</h2>
+<h3>۳.۱ گرامر پایه (بدون تغییر، مطابق بخش ۴ صورت پروژه)</h3>
+<pre>program              ::= declaration* EOF ;
+declaration          ::= function_decl | statement ;
+function_decl        ::= "FUNCTION" IDENTIFIER "(" parameters? ")" block ;
+parameters           ::= parameter ( "," parameter )* ;
+parameter            ::= IDENTIFIER ( ":" type )? ;
+type                 ::= "NUMBER" | "STRING" | "BOOLEAN" ;
+block                ::= "{" statement* "}" ;
+statement            ::= variable_decl | assignment | if_statement
+                       | while_statement | repeat_statement | print_statement
+                       | return_statement | expression_statement | domain_statement ;
+variable_decl        ::= "LET" IDENTIFIER ( ":" type )? "=" expression ";" ;
+assignment           ::= "SET" IDENTIFIER "=" expression ";" ;
+if_statement         ::= "IF" "(" expression ")" block ( "ELSE" block )? ;
+while_statement      ::= "WHILE" "(" expression ")" block ;
+repeat_statement     ::= "REPEAT" "(" expression ")" block ;
+print_statement      ::= "PRINT" "(" expression ")" ";" ;
+return_statement     ::= "RETURN" expression? ";" ;
+expression_statement ::= function_call ";" ;
+function_call        ::= IDENTIFIER "(" arguments? ")" ;
+arguments            ::= expression ( "," expression )* ;</pre>
+
+<h3>۳.۲ سلسله‌مراتب عبارات و اولویت عملگرها</h3>
+<pre>expression      ::= logical_or ;
+logical_or      ::= logical_and ( "OR" logical_and )* ;
+logical_and     ::= equality ( "AND" equality )* ;
+equality        ::= comparison ( ( "==" | "!=" ) comparison )* ;
+comparison      ::= additive ( ( "<" | "<=" | ">" | ">=" ) additive )* ;
+additive        ::= multiplicative ( ( "+" | "-" ) multiplicative )* ;
+multiplicative  ::= unary ( ( "*" | "/" | "%" ) unary )* ;
+unary           ::= ( "NOT" | "-" ) unary | primary ;</pre>
+<p>
+عملگرهای دودویی چپ‌شرکت‌اند و عملگر یکانی راست‌شرکت. این سلسله‌مراتب دقیقاً به‌صورت یک تابع برای هر سطح در پارسر پیاده شده است.
+</p>
+
+<h3>۳.۳ گسترش دامنه</h3>
+<pre>domain_statement     ::= agent_decl | task_decl | depends_statement
+                       | after_statement | run_statement | execute_workflow_stmt ;
+
+agent_decl           ::= "AGENT" IDENTIFIER ( "ROLE" STRING_LITERAL )? ";" ;
+task_decl            ::= "TASK" IDENTIFIER "WITH" IDENTIFIER task_clause* ";" ;
+task_clause          ::= "DEPENDS" "(" identifier_list ")"
+                       | "RETRY" expression
+                       | "SIMULATE" simulate_spec ;
+simulate_spec        ::= "SUCCESS" | "FAILURE" | "FAIL_TIMES" "(" expression ")" ;
+depends_statement    ::= "DEPENDS" IDENTIFIER "ON" identifier_list ";" ;
+after_statement      ::= "AFTER" IDENTIFIER task_outcome block ;
+task_outcome         ::= "SUCCESS" | "FAILURE" ;
+run_statement        ::= "RUN" IDENTIFIER ";" ;
+execute_workflow_stmt ::= "EXECUTE" "WORKFLOW" ";" ;
+identifier_list      ::= IDENTIFIER ( "," IDENTIFIER )* ;</pre>
+
+<h2>۴. تحلیل واژگانی</h2>
+<table>
+<tr><th>دسته</th><th>الگو</th><th>توضیح</th></tr>
+<tr><td>شناسه</td><td><code>[A-Za-z_][A-Za-z0-9_]*</code></td><td>حساس به حروف بزرگ و کوچک؛ اگر در جدول کلمات کلیدی باشد، توکن کلیدواژه ساخته می‌شود</td></tr>
+<tr><td>عدد</td><td><code>[0-9]+("."[0-9]+)?</code></td><td>صحیح یا اعشاری؛ مقدار عددی در فیلد literal ذخیره می‌شود</td></tr>
+<tr><td>رشته</td><td><code>"..."</code></td><td>دنباله‌های فرار مجاز: <code>\n</code>، <code>\t</code>، <code>\"</code>، <code>\\</code></td></tr>
+<tr><td>بولی</td><td><code>TRUE</code> / <code>FALSE</code></td><td>به‌جای کلیدواژه، مقدار بولی ساخته می‌شود</td></tr>
+<tr><td>کامنت</td><td><code>//...</code> و <code>/*...*/</code></td><td>هر دو نوع پشتیبانی می‌شود و توسط لکسر حذف می‌شوند</td></tr>
+</table>
+<p>
+هر توکن پنج میدان دارد: نوع، متن دقیق، مقدار تحت‌اللفظی، خط و ستون، و آفست کاراکتری. ردیابی موقعیت فقط در یک تابع (<code>_advance</code>) انجام می‌شود؛ همین انضباط باعث می‌شود شماره خط در فایل‌های چندخطی همیشه درست بماند.
+</p>
+
+<h2>۵. مشخصات معنایی</h2>
+<h3>۵.۱ انواع و دامنه دید</h3>
+<ul>
+<li>سه نوع پایه: <code>NUMBER</code>، <code>STRING</code>، <code>BOOLEAN</code>. نوع متغیر یا صریح است یا از مقدار اولیه استنتاج می‌شود.</li>
+<li>هر بلوک یک دامنه নতুন می‌سازد؛ متغیر بیرونی قابل خواندن است ولی متغیر داخلی بیرون دیده نمی‌شود.</li>
+<li>سایه‌اندازی نام عامل، وظیفه یا توابع درون‌ساخت مجاز نیست.</li>
+</ul>
+<h3>۵.۲ مفاهیم دامنه</h3>
+<p>
+<code>Agent</code>، <code>Task</code> و <code>Workflow</code> «مفهوم دامنه» هستند، نه نوع قابل اعلان با <code>LET</code>. یعنی نمی‌توان یک وظیفه را در متغیر ریخت؛ این کار خطای نوع می‌دهد و از قاطی‌شدن دو جهان متفاوت جلوگیری می‌کند.
+</p>
+<h3>۵.۳ قواعد ایستای دامنه</h3>
+<ul>
+<li>دستورهای <code>AGENT</code>، <code>TASK</code>، <code>DEPENDS</code> و <code>AFTER</code> فقط در سطح سراسری مجازند.</li>
+<li>همه اعلان‌های دامنه باید پیش از اولین <code>RUN</code> یا <code>EXECUTE WORKFLOW</code> بیایند.</li>
+<li>توابع درون‌ساخت <code>STATUS</code>، <code>SUCCEEDED</code>، <code>FAILED</code> و <code>ATTEMPTS</code> فقط شناسه مستقیم وظیفه می‌پذیرند، نه رشته.</li>
+<li>مقدار <code>RETRY</code> و <code>FAIL_TIMES</code> در لحظه ثبت وظیفه یک بار ارزیابی و ثابت می‌شود.</li>
+</ul>
+
+<h2>۶. مدل اجرا و موتور گردش‌کار</h2>
+<p>
+اجرا با <code>EXECUTE WORKFLOW</code> آغاز می‌شود. وظایف بر اساس گراف وابستگی به ترتیب قطعی پیمایش می‌شوند و هر وظیفه زمانی اجرا می‌شود که همه پیش‌نیازهایش در وضعیت <code>SUCCESS</code> باشند. اگر پیش‌نیازی برآورده نشود، <code>E-DOM-05</code> صادر می‌شود.
+</p>
+<h3>۶.۱ تلاش مجدد و تزریق شکست</h3>
+<p>
+بند <code>RETRY</code> سقف تلاش را تعیین می‌کند و بند <code>SIMULATE FAIL_TIMES</code> تعداد شکست ساختگی را. هر دو در زمان ثبت ثابت می‌شوند، بنابراین اجرا کاملاً تکرارپذیر است و هیچ تصادفی در کار نیست.
+</p>
+<h3>۶.۲ قلاب‌های AFTER</h3>
+<p>
+پس از پایان هر وظیفه، قلاب‌های متناظر با نتیجه آن (موفق یا ناموفق) اجرا می‌شوند. چون خود قلاب می‌تواند <code>RUN</code> بزند و قلاب دیگری را فعال کند، عمق زنجیره شمرده می‌شود و از سقف ۵۰ که بگذرد <code>E-DOM-06</code> صادر می‌شود. این محافظ جلوی بازگشت بی‌پایان را می‌گیرد.
+</p>
+<h3>۶.۳ ردپای اجرا</h3>
+<pre>--- EXECUTION TRACE ---
+[001] TASK_START: task=FetchData agent=Fetcher retry_limit=3
+[002] TASK_RETRY: task=FetchData attempt=1/4 failed; retrying
+[003] TASK_RETRY: task=FetchData attempt=2/4 failed; retrying
+[004] TASK_SUCCESS: task=FetchData attempt=3/4
+[005] WORKFLOW_END: workflow completed with status SUCCESS
+[Workflow Summary] status=SUCCESS tasks=1 (succeeded=1, failed=0, pending=0)</pre>
+
+<h3>۶.۴ نمودار گراف وابستگی (خروجی واقعی <code>--graph</code>)</h3>
+<p>
+حالت <code>--graph</code> همان گراف اعتبارسنجی‌شده را به شکل نمودار می‌دهد. شکل زیر دقیقاً از برنامه <code>examples/valid_full.awf</code> گرفته شده است: چهار عامل، چهار وظیفه، و یک وابستگی اضافی که از <code>VerifyMetrics</code> مستقیم به <code>FinalReview</code> می‌رود.
+</p>
+<svg viewBox="0 0 700 250" width="100%" style="max-width:660px; display:block; margin:10px auto 14px;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#3b2a7a" />
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#a8462b" />
+    </marker>
+  </defs>
+
+  <g font-family="Consolas, monospace" font-size="11" text-anchor="middle">
+    <rect x="8" y="40" width="150" height="28" rx="14" fill="#efedf7" stroke="#241a4d" />
+    <text x="83" y="58" fill="#241a4d">Researcher</text>
+    <rect x="174" y="40" width="150" height="28" rx="14" fill="#efedf7" stroke="#241a4d" />
+    <text x="249" y="58" fill="#241a4d">Analyst</text>
+    <rect x="340" y="40" width="150" height="28" rx="14" fill="#efedf7" stroke="#241a4d" />
+    <text x="415" y="58" fill="#241a4d">Writer</text>
+    <rect x="506" y="40" width="150" height="28" rx="14" fill="#efedf7" stroke="#241a4d" />
+    <text x="581" y="58" fill="#241a4d">Reviewer</text>
+
+    <line x1="83" y1="68" x2="83" y2="100" stroke="#8a84a0" stroke-dasharray="4 3" />
+    <line x1="249" y1="68" x2="249" y2="100" stroke="#8a84a0" stroke-dasharray="4 3" />
+    <line x1="415" y1="68" x2="415" y2="100" stroke="#8a84a0" stroke-dasharray="4 3" />
+    <line x1="581" y1="68" x2="581" y2="100" stroke="#8a84a0" stroke-dasharray="4 3" />
+
+    <rect x="8" y="100" width="150" height="46" rx="5" fill="#ffffff" stroke="#3b2a7a" />
+    <text x="83" y="119" fill="#1b1b22">CollectSources</text>
+    <text x="83" y="136" fill="#6b6485" font-size="9">RETRY, SIMULATE</text>
+
+    <rect x="174" y="100" width="150" height="46" rx="5" fill="#ffffff" stroke="#3b2a7a" />
+    <text x="249" y="119" fill="#1b1b22">VerifyMetrics</text>
+    <text x="249" y="136" fill="#6b6485" font-size="9">RETRY, SIMULATE</text>
+
+    <rect x="340" y="100" width="150" height="46" rx="5" fill="#ffffff" stroke="#3b2a7a" />
+    <text x="415" y="119" fill="#1b1b22">DraftReport</text>
+    <text x="415" y="136" fill="#6b6485" font-size="9">SIMULATE</text>
+
+    <rect x="506" y="100" width="150" height="46" rx="5" fill="#ffffff" stroke="#3b2a7a" />
+    <text x="581" y="119" fill="#1b1b22">FinalReview</text>
+
+    <line x1="158" y1="123" x2="172" y2="123" stroke="#3b2a7a" marker-end="url(#arr)" />
+    <line x1="324" y1="123" x2="338" y2="123" stroke="#3b2a7a" marker-end="url(#arr)" />
+    <line x1="490" y1="123" x2="504" y2="123" stroke="#3b2a7a" marker-end="url(#arr)" />
+
+    <path d="M249,146 C249,205 581,205 581,150" fill="none" stroke="#a8462b" stroke-dasharray="5 4" marker-end="url(#arr2)" />
+    <text x="415" y="212" fill="#a8462b" font-size="9.5">وابستگی اضافی: VerifyMetrics به FinalReview</text>
+
+  </g>
+</svg>
+<p>
+همان خروجی، در قالب متنی Mermaid که GitHub و <code>mermaid.live</code> مستقیم رندر می‌کنند:
+</p>
+<pre>flowchart TD
+    ag1(["Researcher - Academic Literature Search"])
+    tk1["CollectSources [RETRY, SIMULATE]"]
+    tk1 --> tk2
+    tk2 --> tk3
+    tk3 --> tk4
+    tk2 --> tk4</pre>
+<p>
+این نمودار یک خاصیت مهم را نشان می‌دهد: <code>FinalReview</code> دو پیش‌نیاز دارد، پس تا وقتی هر دو وظیفه <code>CollectSources</code> و <code>VerifyMetrics</code> موفق نشوند اجرا نمی‌شود. اگر برنامه دور داشته باشد، <code>--graph</code> نمودار چاپ نمی‌کند و با کد ۳ و خطای <code>E-DOM-03</code> خارج می‌شود.
+</p>
+
+<h2 class="pagebreak">۷. رده‌بندی کامل خطاها</h2>
+<p>
+هیچ برنامه نامعتبری Traceback خام پایتون تولید نمی‌کند. هر خطا کد یکتا، مختصات دقیق، نمایش خط سورس با نشانگر <code>^^^</code> و در صورت امکان یک راهنمای اصلاح دارد. کد خروج ابزار: ۰ سالم، ۱ واژگانی، ۲ نحوی، ۳ معنایی، ۴ زمان اجرا.
+</p>
+
+<h3>۷.۱ خطاهای واژگانی</h3>
+<table>
+<tr><th>کد</th><th>نام</th><th>شرط وقوع</th></tr>
+<tr><td>E-LEX-01</td><td>UnexpectedCharacterError</td><td>کاراکتر غیرمجاز خارج از رشته و توضیح</td></tr>
+<tr><td>E-LEX-02</td><td>UnterminatedStringError</td><td>بسته نشدن گیومه تا پایان خط یا فایل</td></tr>
+<tr><td>E-LEX-03</td><td>MalformedNumberError</td><td>عدد با چند نقطه اعشار یا نقطه بدون رقم</td></tr>
+<tr><td>E-LEX-04</td><td>InvalidEscapeError</td><td>دنباله فرار ناشناخته درون رشته</td></tr>
+<tr><td>E-LEX-05</td><td>UnterminatedCommentError</td><td>کامنت چندخطی بسته‌نشده</td></tr>
+</table>
+
+<h3>۷.۲ خطاهای نحوی</h3>
+<table>
+<tr><th>کد</th><th>نام</th><th>شرط وقوع</th></tr>
+<tr><td>E-SYN-01</td><td>MissingDelimiterError</td><td>نبودن جداکننده لازم مثل <code>;</code> یا پرانتز</td></tr>
+<tr><td>E-SYN-02</td><td>InvalidExpressionError</td><td>عملوند مفقود یا عبارت ناقص</td></tr>
+<tr><td>E-SYN-03</td><td>InvalidStatementError</td><td>شروع دستور با توکن نامعتبر</td></tr>
+<tr><td>E-SYN-04</td><td>InvalidDomainSyntaxError</td><td>ساختار نادرست در دستور دامنه، مثل حذف <code>WITH</code></td></tr>
+</table>
+
+<h3>۷.۳ خطاهای معنایی عمومی</h3>
+<table>
+<tr><th>کد</th><th>نام</th><th>شرط وقوع</th></tr>
+<tr><td>E-SEM-01</td><td>UndefinedIdentifierError</td><td>استفاده از متغیر یا تابع تعریف‌نشده</td></tr>
+<tr><td>E-SEM-02</td><td>DuplicateDeclarationError</td><td>تعریف مجدد یا سایه‌اندازی نام‌های رزرو</td></tr>
+<tr><td>E-SEM-03</td><td>TypeMismatchError</td><td>ناسازگاری نوع، استفاده از تابع VOID در عبارت، یا استفاده از وظیفه به عنوان مقدار</td></tr>
+<tr><td>E-SEM-04</td><td>InvalidCallError</td><td>فراخوانی غیرتابع یا تعداد آرگومان نادرست</td></tr>
+<tr><td>E-SEM-05</td><td>InvalidReturnError</td><td>RETURN بیرون از تابع یا نبود RETURN تضمینی در همه مسیرها</td></tr>
+</table>
+
+<h3>۷.۴ خطاهای زمان اجرا</h3>
+<table>
+<tr><th>کد</th><th>نام</th><th>شرط وقوع</th></tr>
+<tr><td>E-RUN-01</td><td>DivisionByZeroError</td><td>تقسیم یا باقیمانده بر صفر</td></tr>
+<tr><td>E-RUN-02</td><td>RuntimeTypeError</td><td>ناسازگاری نوع در زمان اجرا برای مقادیر پویا</td></tr>
+<tr><td>E-RUN-03</td><td>InvalidRepeatCountError</td><td>شمارنده REPEAT منفی یا غیرصحیح</td></tr>
+<tr><td>E-RUN-04</td><td>ExecutionLimitError</td><td>عبور از سقف عمق بازگشت یا سقف گام‌های WHILE</td></tr>
+</table>
+
+<h3>۷.۵ خطاهای اختصاصی دامنه</h3>
+<table>
+<tr><th>کد</th><th>نام</th><th>مرحله</th><th>شرط وقوع</th></tr>
+<tr><td>E-DOM-01</td><td>UndefinedAgentError</td><td>ایستا</td><td>ارجاع وظیفه به عامل تعریف‌نشده</td></tr>
+<tr><td>E-DOM-02</td><td>UndefinedTaskError</td><td>ایستا</td><td>ارجاع به وظیفه تعریف‌نشده یا آرگومان غیرشناسه در توابع پرس‌وجو</td></tr>
+<tr><td>E-DOM-03</td><td>CyclicDependencyError</td><td>ایستا</td><td>دور در گراف وابستگی</td></tr>
+<tr><td>E-DOM-04</td><td>InvalidDomainConfigError</td><td>ایستا</td><td>اعلان دامنه خارج از سطح سراسری، پس از اولین اجرا، بند تکراری، یا مقدار ثابت نامعتبر</td></tr>
+<tr><td>E-DOM-05</td><td>UnsatisfiedDependencyError</td><td>زمان اجرا</td><td>اجرای وظیفه‌ای که پیش‌نیازش هنوز موفق نشده</td></tr>
+<tr><td>E-DOM-06</td><td>WorkflowHookDepthError</td><td>زمان اجرا</td><td>عبور زنجیره قلاب‌های AFTER از سقف ۵۰</td></tr>
+<tr><td>E-DOM-07</td><td>InvalidTaskParameterError</td><td>زمان اجرا</td><td>مقدار پویای منفی یا غیرصحیح در RETRY یا FAIL_TIMES</td></tr>
+</table>
+
+<div class="note">
+تفکیک ایستا از زمان اجرا عمدی است: <code>--check</code> فقط خطاهای ایستا را می‌گیرد و پنج نمونه‌ای که صرفاً در زمان اجرا رخ می‌دهند عمداً سبز عبور می‌کنند تا در <code>--run</code> با کد خودشان ظاهر شوند. این همان رفتاری است که صورت پروژه خواسته است.
+</div>
+
+<h2 class="pagebreak">۸. معماری پیاده‌سازی</h2>
+<pre>.awf  ->  lexer  ->  tokens  ->  parser  ->  AST  ->  semantics  ->  DAG
+                                                            |
+                                                            v
+                                                       runtime  ->  stdout + trace</pre>
+<table>
+<tr><th>ماژول</th><th>نقش</th><th>نکته پیاده‌سازی</th></tr>
+<tr><td><code>tokens.py</code></td><td>انواع توکن و جدول کلیدواژه</td><td>Enum کامل، حساس به حروف</td></tr>
+<tr><td><code>lexer.py</code></td><td>اسکنر کاراکتربه‌کاراکتر</td><td>بدون regex کلی، ردیابی خط و ستون در یک تابع</td></tr>
+<tr><td><code>diagnostics.py</code></td><td>ساختار خطا و چاپگر</td><td>خط سورس با نشانگر <code>^^^</code></td></tr>
+<tr><td><code>ast.py</code></td><td>گره‌های درخت نحوی</td><td>dataclass فریز‌شده با بازه مبدأ</td></tr>
+<tr><td><code>parser.py</code></td><td>پارسر نزولی بازگشتی</td><td>یک تابع برای هر قاعده، بدون کتابخانه</td></tr>
+<tr><td><code>semantics.py</code></td><td>جدول نماد و اعتبارسنجی DAG</td><td>DFS با رنگ‌آمیزی برای کشف دور</td></tr>
+<tr><td><code>runtime.py</code></td><td>مفسر و موتور گردش‌کار</td><td>محیط زنجیره‌ای، RETRY، قلاب‌ها، ردپا</td></tr>
+<tr><td><code>cli.py</code></td><td>خط فرمان</td><td>شش حالت کاری و چهار کد خروج</td></tr>
+<tr><td><code>visualization.py</code></td><td>نمودار گراف وابستگی</td><td>خروجی Mermaid و Graphviz، بدون وابستگی بیرونی</td></tr>
+</table>
+
+<h2>۹. آزمون و شواهد اجرا</h2>
+<h3>۹.۱ نتیجه واقعی تست‌ها</h3>
+<pre>python -m pytest -q
+113 passed in 0.20s
+
+python -m mypy --strict agentflow
+Success: no issues found in 12 source files</pre>
+<table>
+<tr><th>قطعه</th><th>موضوع</th><th>تعداد تست</th></tr>
+<tr><td>۲.۱</td><td>لکسر، توکن، تشخیص خطا</td><td>۱۷</td></tr>
+<tr><td>۲.۲</td><td>درخت نحوی و پارسر</td><td>۲۵</td></tr>
+<tr><td>۲.۳</td><td>تحلیل معنایی و DAG</td><td>۳۸</td></tr>
+<tr><td>۲.۴</td><td>مفسر و موتور گردش‌کار</td><td>۲۲</td></tr>
+<tr><td>۱.۱</td><td>گراف وابستگی (<code>--graph</code> و <code>--dot</code>)</td><td>۱۱</td></tr>
+<tr><td colspan="2"><b>جمع</b></td><td><b>۱۱۳</b></td></tr>
+</table>
+
+<h3>۹.۲ نمونه واقعی از چهار رده خطا</h3>
+<pre>lexical   exit=1  E-LEX-01  Unexpected character '@'
+syntax    exit=2  E-SYN-01  Expected ';' after variable declaration
+semantic  exit=3  E-DOM-03  Circular dependency: StepA -> StepB -> StepC -> StepA
+runtime   exit=4  E-RUN-01  Division by zero</pre>
+
+<h3>۹.۳ برنامه‌های معتبر و نامعتبر</h3>
+<p>
+شش برنامه معتبر در پوشه <code>examples/</code> وجود دارد که هر کدام بخشی از زبان را می‌آزماید. هجده برنامه نامعتبر به‌صورت فایل واقعی روی دیسک در <code>tests/fixtures/invalid/</code> نگهداری می‌شوند و جدول <code>EXPECTED.md</code> کنارشان کد خطای مورد انتظار هر فایل را ثبت کرده است. تست‌ها همان فایل‌ها را از دیسک می‌خوانند، نه رشته‌های داخل کد تست.
+</p>
+
+<h2>۱۰. انطباق با صورت پروژه</h2>
+<table>
+<tr><th>شرط صورت پروژه</th><th>وضعیت</th><th>شاهد</th></tr>
+<tr><td>گرامر پایه بخش ۴ بدون تغییر</td><td class="ok">رعایت شد</td><td>بخش ۳.۱ همین گزارش</td></tr>
+<tr><td>لکسر، پارسر و مفسر واقعی</td><td class="ok">رعایت شد</td><td>هشت ماژول مستقل</td></tr>
+<tr><td>ممنوعیت <code>eval</code> و <code>exec</code></td><td class="ok">رعایت شد</td><td>جست‌وجوی ساده در مخزن</td></tr>
+<tr><td>اجرای برنامه جدید بدون تغییر کد</td><td class="ok">رعایت شد</td><td><code>--run &lt;file.awf&gt;</code></td></tr>
+<tr><td>حداقل ۴ دستور دامنه</td><td class="ok">۶ دستور</td><td>بخش ۳.۳</td></tr>
+<tr><td>حداقل ۲ مفهوم دامنه</td><td class="ok">۳ مفهوم</td><td>Agent، Task، Workflow</td></tr>
+<tr><td>حداقل ۲ خطای دامنه</td><td class="ok">۷ خطا</td><td>E-DOM-01 تا E-DOM-07</td></tr>
+<tr><td>۲ برنامه معتبر و چهار نوع خطا</td><td class="ok">۶ معتبر و ۱۸ نامعتبر</td><td>بخش ۹.۳</td></tr>
+<tr><td>افشای ابزار هوش مصنوعی</td><td class="ok">رعایت شد</td><td>بخش ۱۱</td></tr>
+</table>
+
+<h2>۱۱. افشای استفاده از هوش مصنوعی</h2>
+<table>
+<tr><th>ابزار</th><th>نقش</th></tr>
+<tr><td>Google Gemini</td><td>استخراج الزامات، نگارش اسناد مشخصات فاز ۱ و ۱.۱، و پیش‌نویس کد چهار لایه</td></tr>
+<tr><td>ChatGPT</td><td>ممیزی فنی اسناد فاز ۱ و شناسایی هشت ایراد ساختاری که در فاز ۱.۱ بسته شد</td></tr>
+<tr><td>OpenBot</td><td>گرداننده حلقه: ارسال پرامپت قطعه‌به‌قطعه، استخراج فایل‌ها، اجرای واقعی تست‌ها و بازخورد خطا</td></tr>
+</table>
+<p>
+هیچ تستی «فرضی سبز» اعلام نشده است. هر قطعه فقط پس از اجرای واقعی روی ماشین تیم پذیرفته شد و اعداد این گزارش از خروجی همان اجراها گرفته شده‌اند. تصمیم‌های راهبردی (زبان پیاده‌سازی، نام زبان، دامنه مجاز) نیز توسط اعضای تیم تصویب شده است.
+</p>
+
+<h2>۱۲. محدودیت‌ها و کارهای آینده</h2>
+<ul>
+<li><b>اجرای ترتیبی:</b> موتور فعلاً وظایف را به ترتیب قطعی اجرا می‌کند تا نتیجه تکرارپذیر بماند؛ اجرای موازی عمداً کنار گذاشته شده است.</li>
+<li><b>نبود پایگاه داده:</b> وضعیت گردش‌کار در حافظه نگه داشته می‌شود و ماندگار نیست.</li>
+<li><b>مسیرهای آینده:</b> تولید گراف وابستگی به‌صورت نمودار، خروجی ساختاریافته خطاها برای ویرایشگرها، و افزونه نحو برای ویرایشگر کد.</li>
+</ul>
+
+</body>
+</html>

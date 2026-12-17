@@ -1,0 +1,144 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "AgentFlow",
+  "scopeName": "source.awf",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#domain-keywords" },
+    { "include": "#base-keywords" },
+    { "include": "#builtins" },
+    { "include": "#constants" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" },
+    { "include": "#function-call" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.awf",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.awf",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "domain-keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.domain.awf",
+          "match": "\\b(AGENT|ROLE|TASK|WITH|DEPENDS|ON|RETRY|SIMULATE|FAIL_TIMES|AFTER|SUCCESS|FAILURE|RUN|EXECUTE|WORKFLOW)\\b"
+        }
+      ]
+    },
+    "base-keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.awf",
+          "match": "\\b(FUNCTION|LET|SET|IF|ELSE|WHILE|REPEAT|PRINT|RETURN)\\b"
+        },
+        {
+          "name": "storage.type.awf",
+          "match": "\\b(NUMBER|STRING|BOOLEAN)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.awf",
+          "match": "\\b(AND|OR|NOT)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.awf",
+          "match": "\\b(STATUS|SUCCEEDED|FAILED|ATTEMPTS)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.awf",
+          "match": "\\b(TRUE|FALSE)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.awf",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.awf",
+              "match": "\\\\[nrt\"\\\\]"
+            },
+            {
+              "name": "invalid.illegal.escape.awf",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.awf",
+          "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.awf",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.arithmetic.awf",
+          "match": "[+\\-*/%]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.awf",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.awf",
+          "match": ","
+        },
+        {
+          "name": "punctuation.definition.block.awf",
+          "match": "[{}()]"
+        }
+      ]
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "name": "entity.name.function.awf",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.awf",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}

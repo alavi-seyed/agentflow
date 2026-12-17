@@ -1,0 +1,411 @@
+ممیزی نهایی فاز ۱.۱ — AgentFlow (Phase 1.1 Final Audit)
+۱. بررسی تعارض تصمیمات مصوب موقت با سند استاد (PL Project 1405.md)
+
+تصمیم مصوب موقت فاز ۱.۱
+
+	
+
+تعارض با سند استاد؟
+
+	
+
+تحلیل انطباق
+
+
+
+
+زبان پیاده‌سازی Python 3.11+
+
+	
+
+ندارد
+
+	
+
+سند استاد زبان پیاده‌سازی را آزاد گذاشته و تنها eval()/exec() را ممنوع کرده است.
+
+
+
+
+نام AgentFlow و پسوند .awf
+
+	
+
+ندارد
+
+	
+
+بخش ۲ از هر گروه می‌خواهد نام پیشنهادی زبان را تا ۲۲ آبان ۱۴۰۵ اعلام کند.
+
+
+
+
+محدودیت Global Scope برای AGENT/TASK/DEPENDS/AFTER
+
+	
+
+ندارد
+
+	
+
+گرامر پایه حفظ شده و این قید یک قاعده معنایی دامنه برای تضمین DAG ایستاست.
+
+
+
+
+Agent و Task به عنوان مفاهیم دامنه (نه نوع LET)
+
+	
+
+ندارد
+
+	
+
+بخش ۵ صراحتاً «حداقل ۲ مفهوم یا نوع داده اختصاصی» و پشتیبانی از انواع دامنه «در صورت نیاز» را ذکر کرده است.
+
+
+
+
+حذف Tier 2 و Tier 3 از محدوده اجباری
+
+	
+
+ندارد
+
+	
+
+تمامی حداقل‌های اجباری استاد + هر ۶ قابلیت Tier 1 حفظ شده‌اند.
+
+۲. ماتریس ردیابی الزامات استاد پس از اصلاحات فاز ۱.۱
+
+الزام مرجع (PL Project 1405.md)
+
+	
+
+وضعیت طراحی
+
+	
+
+اسناد مرجع در فاز ۱.۱
+
+	
+
+نحوه راستی‌آزمایی برنامه‌ریزی‌شده (فاز ۲–۴)
+
+
+
+
+حفظ کامل گرامر پایه بخش ۴ (REQ-GRAM-01..15)
+
+	
+
+تأییدشده در مشخصات
+
+	
+
+LANGUAGE_GRAMMAR.ebnf (بخش A)
+
+	
+
+test_base_grammar_coverage.py (هنوز اجرا نشده)
+
+
+
+
+عبارات حسابی، مقایسه‌ای و منطقی با اولویت (REQ-GRAM-16)
+
+	
+
+تأییدشده در مشخصات
+
+	
+
+LANGUAGE_GRAMMAR.ebnf (بخش B)، LEXICAL_SPECIFICATION.md
+
+	
+
+test_expressions.py (هنوز اجرا نشده)
+
+
+
+
+انواع داده پایه NUMBER, STRING, BOOLEAN (REQ-TYPE-01..02)
+
+	
+
+تأییدشده در مشخصات
+
+	
+
+SEMANTIC_SPECIFICATION.md (بخش ۴)
+
+	
+
+test_semantics.py و test_interpreter.py
+
+
+
+
+حداقل ۴ دستور دامنه (REQ-DOM-01)
+
+	
+
+تأییدشده (۶ دستور)
+
+	
+
+LANGUAGE_GRAMMAR.ebnf (بخش C)، SEMANTIC_SPECIFICATION.md
+
+	
+
+test_parser.py و test_workflow_engine.py
+
+
+
+
+حداقل ۲ مفهوم/نوع دامنه (REQ-DOM-02)
+
+	
+
+تأییدشده (۳ مفهوم)
+
+	
+
+LANGUAGE_OVERVIEW.md (بخش ۳)
+
+	
+
+test_workflow_dag.py و test_workflow_engine.py
+
+
+
+
+حداقل ۲ خطای اختصاصی دامنه (REQ-DOM-03)
+
+	
+
+تأییدشده (۷ خطای دسترس‌پذیر)
+
+	
+
+ERROR_SPECIFICATION.md (بخش ۶)، INVALID_PROGRAMS.md
+
+	
+
+آزمون‌های منفی E-DOM-01..07
+
+
+
+
+مفسر واقعی بدون eval/exec (REQ-INT-01..03)
+
+	
+
+تأییدشده در معماری
+
+	
+
+LANGUAGE_OVERVIEW.md، TECHNOLOGY_DECISION.md
+
+	
+
+test_no_eval_exec.py (هنوز اجرا نشده)
+
+
+
+
+نمونه‌های کاربردی و ۴ رده خطا (REQ-TEST-01..06)
+
+	
+
+تأییدشده در مشخصات
+
+	
+
+EXAMPLE_PROGRAMS.md (۵ مثال)، INVALID_PROGRAMS.md (۱۶ مثال)
+
+	
+
+pytest در فازهای ۲ تا ۴
+
+صداقت علمی: هیچ‌یک از آزمون‌های نرم‌افزاری هنوز اجرا نشده‌اند زیرا پیاده‌سازی کد مطابق محدودیت فاز ۱.۱ هنوز آغاز نشده است. تاییدیه‌های جدول بالا صرفاً ممیزی نظری مشخصات در برابر گرامر و سند استاد هستند.
+
+۳. نتایج ممیزی سازگاری متقابل (Cross-Document Consistency Audit)
+
+تمام ۹ سند فاز ۱ به صورت متقابل بررسی شدند:
+
+گرامر ↔ مشخصات واژگانی: تمام کلمات کلیدی (AGENT, ROLE, TASK, WITH, DEPENDS, ON, RETRY, SIMULATE, FAIL_TIMES, AFTER, SUCCESS, FAILURE, RUN, EXECUTE, WORKFLOW + کلمات پایه) در هر دو سند یکسان هستند. ۴ تابع پرس‌وجوی وظیفه (STATUS, SUCCEEDED, FAILED, ATTEMPTS) در هر دو سند به عنوان شناسه‌های از پیش ثبت‌شده در Global Scope (و نه کلمه کلیدی) تعریف شده‌اند.
+
+معناشناسی ایستا ↔ معناشناسی زمان اجرا:
+
+ترتیب ثبت FUNCTION، LET و اعلان‌های دامنه پیش از RUN/EXECUTE WORKFLOW در هر دو سند دقیقاً یکسان است (Issue B).
+
+محدودیت Global Scope برای AGENT, TASK, DEPENDS, AFTER در هر دو سند و در ERROR_SPECIFICATION.md همگام است (Issue C).
+
+ارزیابی تک‌باره و تثبیت‌شده RETRY/FAIL_TIMES و مرز دقیق خطاهای E-SEM-03/E-DOM-04 در برابر E-RUN-02/E-DOM-07 یکپارچه است (Issue G).
+
+استنتاج VOID/DYNAMIC و کنترل RETURN در هر دو سند یکسان است (Issue H).
+
+خطاها ↔ برنامه‌های نامعتبر: تمام کدهای خطای اشاره‌شده در INVALID_PROGRAMS.md (از E-LEX-01 تا E-DOM-07، شامل E-DOM-06: WorkflowHookDepthError جدید) عیناً با ERROR_SPECIFICATION.md تطابق دارند. هیچ خطای غیرقابل دسترس در سند باقی نمانده است.
+
+۴. راستی‌آزمایی دستی برنامه‌های نمونه معتبر (EXAMPLE_PROGRAMS.md)
+
+مثال
+
+	
+
+سازگاری گرامری
+
+	
+
+سازگاری با قید Global Scope و نظم اعلان (Issues B, C)
+
+	
+
+سازگاری با قواعد نوع، RETURN و STATUS (Issues A, F, G, H)
+
+	
+
+نتیجه ممیزی دستی
+
+
+
+
+مثال ۱ (حداقلی / استاد)
+
+	
+
+سازگار
+
+	
+
+AGENT→TASK→AFTER پیش از RUN
+
+	
+
+STATUS(GenerateReport) شناسه مستقیم Task
+
+	
+
+تأیید نظری
+
+
+
+
+مثال ۲ (پژوهش و گزارش)
+
+	
+
+سازگار
+
+	
+
+AGENT→TASK→FUNCTION→AFTER پیش از EXECUTE WORKFLOW
+
+	
+
+logStage تابع VOID و فقط به صورت expression_statement صدا زده شده
+
+	
+
+تأیید نظری
+
+
+
+
+مثال ۳ (اجرای شرطی)
+
+	
+
+سازگار
+
+	
+
+LET→AGENT→TASK پیش از RUN
+
+	
+
+عملگر AND روی دو BOOLEAN؛ چاپ عدد و رشته با PRINT جداگانه
+
+	
+
+تأیید نظری
+
+
+
+
+مثال ۴ (گراف الماس DAG)
+
+	
+
+سازگار
+
+	
+
+AGENT→TASK→DEPENDS→AFTER پیش از EXECUTE WORKFLOW
+
+	
+
+فاقد دور؛ تمام پیش‌نیازها از پیش تعریف شده‌اند
+
+	
+
+تأیید نظری
+
+
+
+
+مثال ۵ (RETRY و FAILURE)
+
+	
+
+سازگار
+
+	
+
+LET maxRetries پیش از TASK ... RETRY maxRetries؛ AFTER پیش از RUN
+
+	
+
+RETRY یک بار هنگام ثبت TASK ارزیابی و 2 تثبیت می‌شود
+
+	
+
+تأیید نظری
+
+۵. راستی‌آزمایی دستی برنامه‌های نامعتبر (INVALID_PROGRAMS.md)
+
+تمامی ۱۶ نمونه نامعتبر (۲ واژگانی، ۲ نحوی، ۴ معنایی عمومی، ۲ زمان اجرای عمومی، ۶ دامنه شامل E-DOM-01 تا E-DOM-07) به صورت دستی ردیابی شدند:
+
+خطاهای ایستا (E-SEM-*, E-DOM-01..04) همگی در مرحله Semantic Analysis بدون ورود به مفسر قابل تشخیص هستند.
+
+خطاهای زمان اجرا (E-RUN-01, E-RUN-03, E-DOM-05, E-DOM-06, E-DOM-07) همگی از مراحل Lexer/Parser/Semantic عبور کرده و در زمان اجرا به صورت قطعی فعال می‌شوند.
+
+۶. ممیزی آمادگی پیاده‌سازی (Implementation Readiness)
+
+زبان و ابزارها: پشته Python 3.11+, mypy --strict, pytest, ruff با پارسر بازگشتی نزولی دست‌نویس و AST مبتنی بر frozen dataclasses ۱۰۰٪ با مشخصات فاز ۱.۱ سازگار است.
+
+نکته پیاده‌سازی کلیدی برای فاز ۲–۳:
+
+در parser.py، CallExpr بدون هیچ حالت خاص نحوی پارس می‌شود و تفکیک STATUS/SUCCEEDED/FAILED/ATTEMPTS صرفاً در semantics/type_checker.py و runtime/interpreter.py انجام می‌گیرد.
+
+در semantics/type_checker.py یک تابع کوچک guarantees_return(block) برای بررسی مسیرهای بازگشت توابع مقداربازگردان (Issue H) پیاده‌سازی می‌شود.
+
+در runtime/workflow_engine.py شمارنده active_hook_depth با سقف 50 برای E-DOM-06 و ارزیابی تک‌باره RETRY/FAIL_TIMES هنگام ثبت TASK برای E-DOM-07 پیاده‌سازی می‌شود.
+
+۷. ریسک‌های باقی‌مانده و تصمیمات نهایی نیازمند تأیید مالک پروژه
+ریسک‌های باقی‌مانده
+
+ثبت رسمی موضوع #۱ پیش از ۲۲ آبان ۱۴۰۵ (RISK-01): هنوز نیازمند اقدام اداری توسط تیم نزد استاد است.
+
+فراخوانی تابع حاوی RUN پیش از تکمیل اعلان‌های دامنه در سطح سراسری: در فاز ۲–۳ توصیه می‌شود expression_statement در سطح سراسری نیز مانند RUN پس از اعلان‌های دامنه بیاید (یا اگر تابعی پیش از آخرین TASK صدا زده شد و درونش RUN داشت، به عنوان E-DOM-04 مسدود شود). در حال حاضر این حالت مرزی ساده بوده و با یک فلگ ساده در تحلیل معنایی قابل پوشش است.
+
+تصمیمات نهایی نیازمند تأیید پیش از آغاز فاز ۲
+
+[ ] تأیید نهایی Python 3.11+ به عنوان زبان پیاده‌سازی رسمی (تبدیل از موقت به قطعی).
+
+[ ] تأیید نام رسمی AgentFlow و پسوند .awf.
+
+[ ] تأیید تمام اصلاحات فاز ۱.۱ (به‌ویژه جایگزینی E-DOM-06 با WorkflowHookDepthError، قید Global Scope برای AFTER، نظم اعلان پیش از RUN/EXECUTE WORKFLOW و معناشناسی RETURN).
+
+[ ] صدور مجوز شروع فاز ۲ (پیاده‌سازی Lexer، Parser، AST و زیرساخت Diagnostics).

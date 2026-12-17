@@ -1,0 +1,4 @@
+// End-to-end syntax error fixture (E-SYN-04: missing WITH in TASK)
+AGENT Researcher;
+TASK Search Researcher;
+RUN Search;

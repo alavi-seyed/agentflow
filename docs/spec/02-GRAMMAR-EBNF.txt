@@ -1,0 +1,339 @@
+(* ============================================================================
+
+   AgentFlow (.awf) — Formal EBNF Grammar Specification (Phase 1.1 — Audited)
+
+   Authoritative Base: PL Project 1405.md (Section 4)
+
+   Parser Target: Hand-Written Recursive Descent Parser (LL(1) / LL(2))
+
+   Note: Zero grammar productions were altered in Phase 1.1; all audit issues
+
+         (Issues A-H) are enforced cleanly in Semantic and Runtime phases.
+
+   ============================================================================ *)
+
+
+
+
+(* ----------------------------------------------------------------------------
+
+   SECTION A: INHERITED COMMON BASE GRAMMAR (MANDATORY — PL Project 1405.md)
+
+   All productions in this section preserve the professor's base grammar verbatim.
+
+   ---------------------------------------------------------------------------- *)
+
+
+
+
+program              ::= declaration* EOF ;
+
+
+
+
+declaration          ::= function_decl
+
+                       | statement ;
+
+
+
+
+function_decl        ::= "FUNCTION" IDENTIFIER "(" parameters? ")" block ;
+
+
+
+
+parameters           ::= parameter ( "," parameter )* ;
+
+
+
+
+parameter            ::= IDENTIFIER ( ":" type )? ;
+
+
+
+
+type                 ::= "NUMBER"
+
+                       | "STRING"
+
+                       | "BOOLEAN" ;
+
+
+
+
+block                ::= "{" statement* "}" ;
+
+
+
+
+statement            ::= variable_decl
+
+                       | assignment
+
+                       | if_statement
+
+                       | while_statement
+
+                       | repeat_statement
+
+                       | print_statement
+
+                       | return_statement
+
+                       | expression_statement
+
+                       | domain_statement ;
+
+
+
+
+variable_decl        ::= "LET" IDENTIFIER ( ":" type )? "=" expression ";" ;
+
+
+
+
+assignment           ::= "SET" IDENTIFIER "=" expression ";" ;
+
+
+
+
+if_statement         ::= "IF" "(" expression ")" block ( "ELSE" block )? ;
+
+
+
+
+while_statement      ::= "WHILE" "(" expression ")" block ;
+
+
+
+
+repeat_statement     ::= "REPEAT" "(" expression ")" block ;
+
+
+
+
+print_statement      ::= "PRINT" "(" expression ")" ";" ;
+
+
+
+
+return_statement     ::= "RETURN" expression? ";" ;
+
+
+
+
+expression_statement ::= function_call ";" ;
+
+
+
+
+function_call        ::= IDENTIFIER "(" arguments? ")" ;
+
+
+
+
+arguments            ::= expression ( "," expression )* ;
+
+
+
+
+primary              ::= function_call
+
+                       | NUMBER_LITERAL
+
+                       | STRING_LITERAL
+
+                       | BOOLEAN_LITERAL
+
+                       | IDENTIFIER
+
+                       | "(" expression ")" ;
+
+
+
+
+
+
+
+(* ----------------------------------------------------------------------------
+
+   SECTION B: FORMALIZED EXPRESSION HIERARCHY (REQUIRED BY SECTION 4)
+
+   Section 4 mandates arithmetic, comparison, and logical expressions with
+
+   operator precedence; detailed sub-rules were left to the team to formalize.
+
+   Precedence: lowest (logical_or) to highest (unary -> primary).
+
+   Associativity: binary operators are left-associative; unary is right-assoc.
+
+   ---------------------------------------------------------------------------- *)
+
+
+
+
+expression           ::= logical_or ;
+
+
+
+
+logical_or           ::= logical_and ( "OR" logical_and )* ;
+
+
+
+
+logical_and          ::= equality ( "AND" equality )* ;
+
+
+
+
+equality             ::= comparison ( ( "==" | "!=" ) comparison )* ;
+
+
+
+
+comparison           ::= additive ( ( "<" | "<=" | ">" | ">=" ) additive )* ;
+
+
+
+
+additive             ::= multiplicative ( ( "+" | "-" ) multiplicative )* ;
+
+
+
+
+multiplicative       ::= unary ( ( "*" | "/" | "%" ) unary )* ;
+
+
+
+
+unary                ::= ( "NOT" | "-" ) unary
+
+                       | primary ;
+
+
+
+
+
+
+
+(* ----------------------------------------------------------------------------
+
+   SECTION C: DOMAIN-SPECIFIC EXTENSIONS (AGENTFLOW)
+
+   Implements 6 cohesive domain statements under `domain_statement`
+
+   (exceeding the mandatory minimum of 4 domain statements).
+
+   Semantic restriction (Global Scope only): agent_decl, task_decl,
+
+   depends_statement, after_statement.
+
+   ---------------------------------------------------------------------------- *)
+
+
+
+
+domain_statement     ::= agent_decl
+
+                       | task_decl
+
+                       | depends_statement
+
+                       | after_statement
+
+                       | run_statement
+
+                       | execute_workflow_stmt ;
+
+
+
+
+agent_decl           ::= "AGENT" IDENTIFIER ( "ROLE" STRING_LITERAL )? ";" ;
+
+
+
+
+task_decl            ::= "TASK" IDENTIFIER "WITH" IDENTIFIER task_clause* ";" ;
+
+
+
+
+task_clause          ::= "DEPENDS" "(" identifier_list ")"
+
+                       | "RETRY" expression
+
+                       | "SIMULATE" simulate_spec ;
+
+
+
+
+simulate_spec        ::= "SUCCESS"
+
+                       | "FAILURE"
+
+                       | "FAIL_TIMES" "(" expression ")" ;
+
+
+
+
+depends_statement    ::= "DEPENDS" IDENTIFIER "ON" identifier_list ";" ;
+
+
+
+
+after_statement      ::= "AFTER" IDENTIFIER task_outcome block ;
+
+
+
+
+task_outcome         ::= "SUCCESS"
+
+                       | "FAILURE" ;
+
+
+
+
+run_statement        ::= "RUN" IDENTIFIER ";" ;
+
+
+
+
+execute_workflow_stmt ::= "EXECUTE" "WORKFLOW" ";" ;
+
+
+
+
+identifier_list      ::= IDENTIFIER ( "," IDENTIFIER )* ;
+
+
+
+
+
+
+
+(* ----------------------------------------------------------------------------
+
+   SECTION D: LEXICAL TERMINALS (FORMAL DEFINITIONS IN LEXICAL_SPECIFICATION.md)
+
+   ---------------------------------------------------------------------------- *)
+
+
+
+
+(* IDENTIFIER      : [A-Za-z_][A-Za-z0-9_]*  (excluding reserved keywords)      *)
+
+(* NUMBER_LITERAL  : [0-9]+ ( "." [0-9]+ )?                                     *)
+
+(* STRING_LITERAL  : '"' ( escape_seq | [^"\\\r\n] )* '"'                       *)
+
+(* BOOLEAN_LITERAL : "TRUE" | "FALSE"                                           *)
+
+(* COMMENTS        : "//" [^\r\n]*  (line comment, skipped by lexer)            *)
+
+(*                   "/*" ... "*/"  (block comment, skipped by lexer)           *)
+
+(* WHITESPACE      : [ \t\r\n]+     (skipped by lexer)                          *)
+
+

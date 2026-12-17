@@ -1,0 +1,4 @@
+LET total : NUMBER = 100;
+LET divisor : NUMBER = 5 - 5;
+LET result : NUMBER = total / divisor;
+PRINT(result);

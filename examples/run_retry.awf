@@ -1,0 +1,12 @@
+// Retry demo: two failed attempts followed by success on attempt 3
+
+LET retryBudget : NUMBER = 3;
+
+AGENT Fetcher ROLE "Data Fetcher";
+TASK FetchData WITH Fetcher RETRY retryBudget SIMULATE FAIL_TIMES(2);
+
+RUN FetchData;
+
+PRINT(STATUS(FetchData));
+PRINT(ATTEMPTS(FetchData));
+PRINT(SUCCEEDED(FetchData));

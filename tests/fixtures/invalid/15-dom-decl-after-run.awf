@@ -1,0 +1,8 @@
+AGENT Worker;
+TASK FirstTask WITH Worker;
+
+RUN FirstTask;
+
+AFTER FirstTask SUCCESS {
+    PRINT("Registered too late!");
+}

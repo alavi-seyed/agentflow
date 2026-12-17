@@ -1,0 +1,6 @@
+LET enableBot : BOOLEAN = TRUE;
+
+IF (enableBot) {
+    AGENT DynamicBot;
+    TASK QuickJob WITH DynamicBot;
+}

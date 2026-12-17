@@ -1,0 +1,3 @@
+// Minimal lexical error fixture (E-LEX-01: unexpected character '@')
+AGENT Researcher;
+LET @priority : NUMBER = 1;

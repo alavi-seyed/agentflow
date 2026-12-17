@@ -1,0 +1,4 @@
+AGENT Researcher;
+TASK Search WITH Researcher;
+
+PRINT(STATUS("Search"));

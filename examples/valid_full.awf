@@ -1,0 +1,66 @@
+// Realistic AgentFlow (.awf) workflow exercising agents, tasks, dependencies,
+// hooks, conditionals, loops, functions, built-in queries, and prints.
+
+LET maxRetries : NUMBER = 2;
+LET qualityThreshold : NUMBER = 80;
+LET strictMode : BOOLEAN = TRUE;
+
+FUNCTION formatHeader(stage : STRING) {
+    RETURN "[AgentFlow] " + stage;
+}
+
+FUNCTION isHighQuality(score : NUMBER, requireStrict : BOOLEAN) {
+    IF (requireStrict) {
+        RETURN score >= qualityThreshold;
+    } ELSE {
+        RETURN score >= 60;
+    }
+}
+
+FUNCTION logBanner(message : STRING) {
+    PRINT(formatHeader(message));
+}
+
+AGENT Researcher ROLE "Academic Literature Search";
+AGENT Analyst ROLE "Data Verification and Scoring";
+AGENT Writer ROLE "Technical Report Drafting";
+AGENT Reviewer ROLE "Quality Assurance";
+
+TASK CollectSources WITH Researcher RETRY maxRetries SIMULATE FAIL_TIMES(1);
+TASK VerifyMetrics WITH Analyst DEPENDS (CollectSources) RETRY 1 SIMULATE SUCCESS;
+TASK DraftReport WITH Writer DEPENDS (VerifyMetrics) SIMULATE SUCCESS;
+TASK FinalReview WITH Reviewer;
+
+DEPENDS FinalReview ON DraftReport, VerifyMetrics;
+
+AFTER CollectSources SUCCESS {
+    logBanner("Sources collected");
+    PRINT(STATUS(CollectSources));
+    PRINT(ATTEMPTS(CollectSources));
+}
+
+AFTER DraftReport FAILURE {
+    logBanner("Drafting failed");
+}
+
+AFTER FinalReview SUCCESS {
+    IF (SUCCEEDED(FinalReview) AND NOT FAILED(DraftReport)) {
+        logBanner("Pipeline approved");
+    }
+}
+
+// Execute workflow after all domain declarations are complete
+EXECUTE WORKFLOW;
+
+LET currentScore : NUMBER = 70;
+WHILE (currentScore < qualityThreshold) {
+    SET currentScore = currentScore + 5;
+}
+
+REPEAT (2) {
+    IF (isHighQuality(currentScore, strictMode)) {
+        PRINT("Quality gate passed");
+    } ELSE {
+        PRINT("Quality gate failed");
+    }
+}

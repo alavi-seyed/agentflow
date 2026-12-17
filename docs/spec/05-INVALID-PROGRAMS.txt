@@ -1,0 +1,167 @@
+برنامه‌های نمونه نامعتبر و خطاهای مورد انتظار — AgentFlow (نسخه ۱.۱)
+
+این سند مجموعه آزمون‌های منفی (Negative Test Fixtures) را برای هر پنج رده خطا پوشش می‌دهد. تمامی نمونه‌ها در بازبینی فاز ۱.۱ بررسی شده‌اند تا صددرصد دسترس‌پذیر، اجرایی و منطبق با قواعد معنایی و زمان اجرا باشند. (توجه: این آزمون‌ها در فاز ۱ صرفاً طراحی و ممیزی نظری شده‌اند و اجرای واقعی آن‌ها با pytest در فازهای ۲ تا ۴ انجام خواهد شد.)
+
+۱. خطاهای واژگانی (Lexical Errors — Exit Code 1)
+۱.۱ کاراکتر غیرمجاز (E-LEX-01)
+AGENT Researcher;
+LET @priority : NUMBER = 1;
+
+تشخیص مورد انتظار: [E-LEX-01] Lexical Error (UnexpectedCharacterError) در خط ۲، ستون ۵ با اشاره به @.
+
+۱.۲ رشته بسته‌نشده (E-LEX-02)
+AGENT Writer ROLE "Unclosed role description;
+
+تشخیص مورد انتظار: [E-LEX-02] Lexical Error (UnterminatedStringError) در خط ۱، ستون ۱۹.
+
+۲. خطاهای نحوی (Syntax Errors — Exit Code 2)
+۲.۱ حذف سمی‌کالن پایانی (E-SYN-01)
+LET retries : NUMBER = 3
+PRINT(retries);
+
+تشخیص مورد انتظار: [E-SYN-01] Syntax Error (MissingDelimiterError) در خط ۲، ستون ۱ (انتظار توکن ;).
+
+۲.۲ ساختار نادرست دستور دامنه (E-SYN-04)
+AGENT Researcher;
+TASK Search Researcher;
+
+تشخیص مورد انتظار: [E-SYN-04] Syntax Error (InvalidDomainSyntaxError) در خط ۲، ستون ۱۳ (انتظار کلمه کلیدی WITH).
+
+۳. خطاهای معنایی عمومی (General Semantic Errors — Exit Code 3)
+۳.۱ ناسازگاری نوع ایستا (E-SEM-03)
+LET isReady : BOOLEAN = 100;
+
+تشخیص مورد انتظار: [E-SEM-03] Semantic Error (TypeMismatchError) در خط ۱ (نوع NUMBER به متغیر BOOLEAN).
+
+۳.۲ استفاده از خروجی تابع VOID درون عبارت (E-SEM-03 — Issue H)
+FUNCTION notify(msg : STRING) {
+    PRINT(msg);
+}
+
+LET result = notify("Done");
+
+تشخیص مورد انتظار: [E-SEM-03] Semantic Error (TypeMismatchError) در خط ۵؛ تابع notify دارای نوع بازگشتی VOID است و نمی‌تواند در عبارت مقداردهی استفاده شود.
+
+۳.۳ نبود RETURN تضمینی در تمام مسیرهای تابع مقداربازگردان (E-SEM-05 — Issue H)
+FUNCTION checkScore(score : NUMBER) {
+    IF (score > 50) {
+        RETURN TRUE;
+    }
+}
+
+تشخیص مورد انتظار: [E-SEM-05] Semantic Error (InvalidReturnError) در خط ۱؛ تابع checkScore در شاخه IF مقدار برمی‌گرداند اما در مسیر ELSE (خروج از بلوک) فاقد RETURN تضمینی است.
+
+۳.۴ استفاده از Task به عنوان مقدار متغیر معمولی (E-SEM-03 — Issues A & F)
+AGENT Researcher;
+TASK Search WITH Researcher;
+
+LET t = Search;
+
+تشخیص مورد انتظار: [E-SEM-03] Semantic Error (TypeMismatchError) در خط ۴؛ Search یک مفهوم دامنه (Task) است و مقدار متغیر درجه اول محسوب نمی‌شود.
+
+۴. خطاهای زمان اجرای عمومی (General Runtime Errors — Exit Code 4)
+۴.۱ تقسیم بر صفر (E-RUN-01)
+LET total : NUMBER = 100;
+LET divisor : NUMBER = 5 - 5;
+LET result : NUMBER = total / divisor;
+PRINT(result);
+
+تشخیص مورد انتظار: [E-RUN-01] Runtime Error (DivisionByZeroError) در خط ۳.
+
+۴.۲ شمارنده منفی در REPEAT (E-RUN-03)
+LET count : NUMBER = -2;
+REPEAT (count) {
+    PRINT("Never runs");
+}
+
+تشخیص مورد انتظار: [E-RUN-03] Runtime Error (InvalidRepeatCountError) در خط ۲.
+
+۵. خطاهای اختصاصی دامنه (Domain-Specific Errors — Exit Code 3 ایستا / 4 زمان اجرا)
+۵.۱ ارجاع به عامل تعریف‌نشده (E-DOM-01 — ایستا)
+AGENT Researcher;
+TASK GenerateReport WITH GhostWriter;
+
+تشخیص مورد انتظار: [E-DOM-01] Semantic Error (UndefinedAgentError) در خط ۲؛ عامل GhostWriter تعریف نشده است.
+
+۵.۲ آرگومان غیرشناسه یا نامعتبر در تابع داخلی پرس‌وجوی وظیفه (E-DOM-02 — ایستا — Issue A)
+AGENT Researcher;
+TASK Search WITH Researcher;
+
+PRINT(STATUS("Search"));
+
+تشخیص مورد انتظار: [E-DOM-02] Semantic Error (UndefinedTaskError) در خط ۴؛ تابع داخلی STATUS باید یک شناسه مستقیم Task دریافت کند و نه مقدار رشته‌ای.
+
+۵.۳ وابستگی حلقوی وظایف (E-DOM-03 — ایستای DAG)
+AGENT Worker;
+TASK StepA WITH Worker;
+TASK StepB WITH Worker;
+TASK StepC WITH Worker;
+
+DEPENDS StepA ON StepC;
+DEPENDS StepB ON StepA;
+DEPENDS StepC ON StepB;
+
+EXECUTE WORKFLOW;
+
+تشخیص مورد انتظار: [E-DOM-03] Semantic Error (CyclicDependencyError) پیش از اجرا؛ دور کشف‌شده: StepA -> StepB -> StepC -> StepA.
+
+۵.۴ نقض محدودیت Global Scope برای اعلان‌های دامنه (E-DOM-04 — ایستا — Issue C)
+LET enableBot : BOOLEAN = TRUE;
+
+IF (enableBot) {
+    AGENT DynamicBot;
+    TASK QuickJob WITH DynamicBot;
+}
+
+تشخیص مورد انتظار: [E-DOM-04] Semantic Error (InvalidDomainConfigError) در خط ۴ و ۵؛ دستورات AGENT، TASK، DEPENDS و AFTER تنها در سطح سراسری (Global Scope) مجاز هستند.
+
+۵.۵ ظاهرشدن اعلان دامنه پس از شروع اجرای گردش‌کار (E-DOM-04 — ایستا — Issue B)
+AGENT Worker;
+TASK FirstTask WITH Worker;
+
+RUN FirstTask;
+
+AFTER FirstTask SUCCESS {
+    PRINT("Registered too late!");
+}
+
+تشخیص مورد انتظار: [E-DOM-04] Semantic Error (InvalidDomainConfigError) در خط ۶؛ قلاب AFTER پس از دستور اجرایی RUN در سطح سراسری قرار گرفته است.
+
+۵.۶ اجرای دستوری وظیفه با پیش‌نیاز برآورده‌نشده (E-DOM-05 — زمان اجرا)
+AGENT Worker;
+TASK Prepare WITH Worker;
+TASK Publish WITH Worker DEPENDS (Prepare);
+
+RUN Publish;
+
+تشخیص مورد انتظار: [E-DOM-05] Runtime Error (UnsatisfiedDependencyError) در خط ۵؛ پیش‌نیاز Prepare در وضعیت "PENDING" است.
+
+۵.۷ سرریز زنجیره بازگشتی قلاب‌های AFTER (E-DOM-06 — زمان اجرا — Issues D & E)
+AGENT Bot;
+TASK Ping WITH Bot;
+TASK Pong WITH Bot;
+
+AFTER Ping SUCCESS {
+    RUN Pong;
+}
+
+AFTER Pong SUCCESS {
+    RUN Ping;
+}
+
+RUN Ping;
+
+تشخیص مورد انتظار: [E-DOM-06] Runtime Error (WorkflowHookDepthError) پس از عبور active_hook_depth از سقف MAX_HOOK_DEPTH = 50 (کد خروج 4). این مثال به صورت کاملاً قطعی و اجرایی خطای E-DOM-06 را فعال می‌کند.
+
+۵.۸ مقدار پویای منفی در بند RETRY هنگام ثبت وظیفه (E-DOM-07 — زمان اجرا — Issue G)
+FUNCTION computeRetries(base : NUMBER) {
+    RETURN base - 5;
+}
+
+LET rawRetries : NUMBER = computeRetries(2);
+AGENT Worker;
+TASK FlakyTask WITH Worker RETRY rawRetries;
+
+RUN FlakyTask;
+
+تشخیص مورد انتظار: در تحلیل ایستا rawRetries از نوع معتبر NUMBER است، اما در زمان اجرا هنگام ثبت TASK FlakyTask در خط ۷ مقدار -3 ارزیابی شده و خطای [E-DOM-07] Runtime Error (InvalidTaskParameterError) با کد خروج 4 صادر می‌شود.

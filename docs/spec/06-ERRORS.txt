@@ -1,0 +1,562 @@
+رده‌بندی و مشخصات خطاها — AgentFlow (Error Specification — نسخه ۱.۱)
+۱. قالب استاندارد گزارش خطا و کدهای خروج (INV-03)
+
+مفسر AgentFlow برای هیچ برنامه نامعتبری Traceback خام زبان میزبان نمایش نمی‌دهد. تمام خطاها با کد یکتا، مختصات دقیق (file:line:col)، نمایش خط کد همراه با ^^^ و پیام راهنما گزارش می‌شوند.
+
+کد خروج (Exit Code)
+
+	
+
+رده خطا
+
+
+
+
+0
+
+	
+
+اجرای موفق بدون خطا
+
+
+
+
+1
+
+	
+
+خطای واژگانی (E-LEX-*)
+
+
+
+
+2
+
+	
+
+خطای نحوی (E-SYN-*)
+
+
+
+
+3
+
+	
+
+خطای معنایی عمومی یا خطای ایستای دامنه (E-SEM-*, E-DOM-01..04)
+
+
+
+
+4
+
+	
+
+خطای زمان اجرای عمومی یا خطای پویای دامنه (E-RUN-*, E-DOM-05..07)
+
+۲. خطاهای واژگانی (Lexical Errors)
+
+کد خطا
+
+	
+
+نام خطا
+
+	
+
+شرط وقوع
+
+	
+
+نمونه کد خطادار
+
+
+
+
+E-LEX-01
+
+	
+
+UnexpectedCharacterError
+
+	
+
+کاراکتر غیرمجاز خارج از رشته و توضیح (@, $, ?)
+
+	
+
+LET @count = 5;
+
+
+
+
+E-LEX-02
+
+	
+
+UnterminatedStringError
+
+	
+
+پایان خط یا EOF پیش از بسته‌شدن گیومه "
+
+	
+
+LET s = "Hello;
+
+
+
+
+E-LEX-03
+
+	
+
+MalformedNumberError
+
+	
+
+عدد با چند نقطه اعشار یا نقطه بدون رقم بعدی
+
+	
+
+LET x = 3.14.15;
+
+
+
+
+E-LEX-04
+
+	
+
+InvalidEscapeError
+
+	
+
+دنباله فرار ناشناخته درون رشته (غیر از \n, \t, \", \\)
+
+	
+
+LET s = "a\qb";
+
+
+
+
+E-LEX-05
+
+	
+
+UnterminatedCommentError
+
+	
+
+توضیح چندخطی /* بدون بسته‌شدن */ تا EOF
+
+	
+
+/* unclosed
+
+۳. خطاهای نحوی (Syntax Errors)
+
+کد خطا
+
+	
+
+نام خطا
+
+	
+
+شرط وقوع
+
+	
+
+نمونه کد خطادار
+
+
+
+
+E-SYN-01
+
+	
+
+MissingDelimiterError
+
+	
+
+نبودن ;, (, ), {, } در جای مورد انتظار
+
+	
+
+LET x = 10
+
+
+
+
+E-SYN-02
+
+	
+
+InvalidExpressionError
+
+	
+
+عملوند مفقود یا عبارت ناقص
+
+	
+
+LET x = 5 + ;
+
+
+
+
+E-SYN-03
+
+	
+
+InvalidStatementError
+
+	
+
+شروع دستور با توکن نامعتبر یا ساختار نادرست دستور پایه
+
+	
+
+SET = 10;
+
+
+
+
+E-SYN-04
+
+	
+
+InvalidDomainSyntaxError
+
+	
+
+ساختار نحوی نادرست در دستورات دامنه (مثلاً حذف WITH در TASK)
+
+	
+
+TASK Search Researcher;
+
+۴. خطاهای معنایی عمومی (General Semantic Errors — Compile-Time)
+
+کد خطا
+
+	
+
+نام خطا
+
+	
+
+شرط وقوع
+
+	
+
+نمونه کد خطادار
+
+
+
+
+E-SEM-01
+
+	
+
+UndefinedIdentifierError
+
+	
+
+استفاده از متغیر یا تابع تعریف‌نشده
+
+	
+
+PRINT(unknownVar);
+
+
+
+
+E-SEM-02
+
+	
+
+DuplicateDeclarationError
+
+	
+
+تعریف مجدد شناسه در همان حوزه، هم‌نامی در فضای نام سراسری واحد، یا سایه‌اندازی نام AGENT/TASK/توابع داخلی
+
+	
+
+LET x = 1; LET x = 2;
+
+
+
+
+E-SEM-03
+
+	
+
+TypeMismatchError
+
+	
+
+ناسازگاری نوع در LET/SET/عملگرها/IF/WHILE/REPEAT، بازگشت نوع‌های ناسازگار در FUNCTION، استفاده از تابع VOID در عبارت، یا استفاده از Agent/Task به عنوان مقدار متغیر
+
+	
+
+LET flag : BOOLEAN = 42;
+
+
+
+
+E-SEM-04
+
+	
+
+InvalidCallError
+
+	
+
+فراخوانی غیرتابع یا عدم تطابق تعداد آرگومان‌ها (از جمله در توابع داخلی دامنه)
+
+	
+
+STATUS(A, B);
+
+
+
+
+E-SEM-05
+
+	
+
+InvalidReturnError
+
+	
+
+RETURN خارج از تابع، ترکیب RETURN; خالی با RETURN expr; در یک تابع، یا نبودن RETURN تضمینی در تمام مسیرهای یک تابع مقداربازگردان
+
+	
+
+RETURN 5; در سطح بالا
+
+۵. خطاهای زمان اجرای عمومی (General Runtime Errors)
+
+کد خطا
+
+	
+
+نام خطا
+
+	
+
+شرط وقوع
+
+	
+
+نمونه کد خطادار
+
+
+
+
+E-RUN-01
+
+	
+
+DivisionByZeroError
+
+	
+
+تقسیم (/) یا باقیمانده (%) بر صفر
+
+	
+
+LET z = 10 / (2 - 2);
+
+
+
+
+E-RUN-02
+
+	
+
+RuntimeTypeError
+
+	
+
+ناسازگاری نوع در زمان اجرا برای پارامترها یا مقادیر DYNAMIC
+
+	
+
+FUNCTION f(x) { RETURN x + 1; } f("hi");
+
+
+
+
+E-RUN-03
+
+	
+
+InvalidRepeatCountError
+
+	
+
+شمارنده REPEAT(...) منفی یا غیرصحیح در زمان اجرا
+
+	
+
+REPEAT (-2) { PRINT("x"); }
+
+
+
+
+E-RUN-04
+
+	
+
+ExecutionLimitError
+
+	
+
+عبور از سقف عمق بازگشت توابع (200) یا سقف گام‌های WHILE (10000)
+
+	
+
+WHILE (TRUE) { SET i = i + 1; }
+
+۶. خطاهای اختصاصی دامنه (Domain-Specific Errors — ۷ خطای کاملاً دسترس‌پذیر)
+
+تمام ۷ خطای دامنه زیر به صورت قطعی و قابل آزمون در مدل اجرای فاز ۱.۱ دسترس‌پذیر هستند (بسیار فراتر از حداقل ۲ خطای الزامی سند استاد):
+
+کد خطا
+
+	
+
+نام خطا
+
+	
+
+مرحله کشف
+
+	
+
+شرط وقوع دقیق
+
+
+
+
+E-DOM-01
+
+	
+
+UndefinedAgentError
+
+	
+
+معنایی (ایستا)
+
+	
+
+دستور TASK به عامل تعریف‌نشده (یا تعریف‌شده پس از TASK یا غیر Agent) ارجاع دهد.
+
+
+
+
+E-DOM-02
+
+	
+
+UndefinedTaskError
+
+	
+
+معنایی (ایستا)
+
+	
+
+DEPENDS, AFTER, RUN یا توابع داخلی پرس‌وجو (STATUS, SUCCEEDED, FAILED, ATTEMPTS) به یک Task تعریف‌نشده ارجاع دهند (یا آرگومان تابع پرس‌وجو یک شناسه مستقیم نباشد).
+
+
+
+
+E-DOM-03
+
+	
+
+CyclicDependencyError
+
+	
+
+معنایی (ایستا — DAG)
+
+	
+
+کشف دور در گراف وابستگی DEPENDS (مانند A -> B -> C -> A یا A -> A).
+
+
+
+
+E-DOM-04
+
+	
+
+InvalidDomainConfigError
+
+	
+
+معنایی (ایستا)
+
+	
+
+یکی از چهار مورد: (۱) تعریف AGENT, TASK, DEPENDS یا AFTER خارج از Global Scope، (۲) ظاهرشدن اعلان دامنه پس از اولین RUN یا EXECUTE WORKFLOW در سطح سراسری، (۳) تکرار بند در TASK، (۴) ثابت منفی یا غیرصحیح برای RETRY یا FAIL_TIMES.
+
+
+
+
+E-DOM-05
+
+	
+
+UnsatisfiedDependencyError
+
+	
+
+زمان اجرا
+
+	
+
+فراخوانی RUN <Task>; در حالی که حداقل یکی از پیش‌نیازهای DEPENDS آن هنوز در حالت SUCCESS نیست.
+
+
+
+
+E-DOM-06
+
+	
+
+WorkflowHookDepthError
+
+	
+
+زمان اجرا
+
+	
+
+عبور زنجیره بازگشتی/حلقوی قلاب‌های AFTER ... { RUN ...; } از سقف MAX_HOOK_DEPTH (پیش‌فرض 50). (جایگزین TaskReentrancyError که در بازبینی فاز ۱.۱ غیرقابل دسترس تشخیص داده شد.)
+
+
+
+
+E-DOM-07
+
+	
+
+InvalidTaskParameterError
+
+	
+
+زمان اجرا
+
+	
+
+ارزیابی عبارت پویا در RETRY یا FAIL_TIMES به عدد منفی یا غیرصحیح هنگام ثبت TASK.

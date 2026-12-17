@@ -1,0 +1,33 @@
+// End-to-end valid AgentFlow program exercising base + domain grammar
+LET retries : NUMBER = 2;
+LET active : BOOLEAN = TRUE;
+
+AGENT Researcher ROLE "Web Search";
+AGENT Writer;
+
+TASK Search WITH Researcher RETRY retries SIMULATE FAIL_TIMES(1);
+TASK Draft WITH Writer DEPENDS (Search);
+DEPENDS Draft ON Search;
+
+FUNCTION summarize(label : STRING, count : NUMBER) {
+    IF (count > 0 AND active) {
+        PRINT(label);
+        RETURN count + 1;
+    } ELSE {
+        RETURN 0;
+    }
+}
+
+AFTER Search SUCCESS {
+    RUN Draft;
+}
+
+WHILE (retries > 0) {
+    SET retries = retries - 1;
+}
+
+REPEAT (2) {
+    summarize("step", 1);
+}
+
+EXECUTE WORKFLOW;

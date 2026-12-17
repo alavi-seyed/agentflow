@@ -1,0 +1,9 @@
+FUNCTION computeRetries(base : NUMBER) {
+    RETURN base - 5;
+}
+
+LET rawRetries : NUMBER = computeRetries(2);
+AGENT Worker;
+TASK FlakyTask WITH Worker RETRY rawRetries;
+
+RUN FlakyTask;

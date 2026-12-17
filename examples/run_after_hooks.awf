@@ -1,0 +1,19 @@
+// AFTER hooks demo: both SUCCESS and FAILURE hooks fire deterministically
+
+AGENT Worker ROLE "Pipeline Worker";
+
+TASK StepOk WITH Worker SIMULATE SUCCESS;
+TASK StepFail WITH Worker RETRY 1 SIMULATE FAILURE;
+
+AFTER StepOk SUCCESS {
+    PRINT("SUCCESS hook fired for StepOk");
+    PRINT(STATUS(StepOk));
+}
+
+AFTER StepFail FAILURE {
+    PRINT("FAILURE hook fired for StepFail");
+    PRINT(STATUS(StepFail));
+}
+
+RUN StepOk;
+RUN StepFail;

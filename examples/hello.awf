@@ -1,0 +1,16 @@
+// Minimal AgentFlow (.awf) example for Phase 2 Step 1 lexer testing
+AGENT Researcher ROLE "Web Search";
+AGENT Writer;
+
+LET maxRetries : NUMBER = 2;
+LET enabled : BOOLEAN = TRUE;
+
+TASK Search WITH Researcher RETRY maxRetries SIMULATE FAIL_TIMES(1);
+TASK GenerateReport WITH Writer DEPENDS (Search);
+
+AFTER Search SUCCESS {
+    RUN GenerateReport;
+}
+
+RUN Search;
+PRINT("Done");

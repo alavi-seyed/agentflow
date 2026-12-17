@@ -1,0 +1,10 @@
+AGENT Worker;
+TASK StepA WITH Worker;
+TASK StepB WITH Worker;
+TASK StepC WITH Worker;
+
+DEPENDS StepA ON StepC;
+DEPENDS StepB ON StepA;
+DEPENDS StepC ON StepB;
+
+EXECUTE WORKFLOW;

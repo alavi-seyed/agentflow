@@ -1,0 +1,21 @@
+// Basic deterministic AgentFlow execution demo
+
+LET base : NUMBER = 10;
+LET bonus : NUMBER = 5;
+
+FUNCTION computeTotal(a : NUMBER, b : NUMBER) {
+    RETURN a * 2 + b;
+}
+
+AGENT Researcher ROLE "Information Gathering";
+AGENT Writer ROLE "Report Generation";
+
+TASK Search WITH Researcher SIMULATE SUCCESS;
+TASK Draft WITH Writer DEPENDS (Search) SIMULATE SUCCESS;
+
+EXECUTE WORKFLOW;
+
+PRINT(computeTotal(base, bonus));
+PRINT(STATUS(Search));
+PRINT(SUCCEEDED(Draft));
+PRINT(ATTEMPTS(Draft));

@@ -1,0 +1,4 @@
+LET count : NUMBER = -2;
+REPEAT (count) {
+    PRINT("Never runs");
+}

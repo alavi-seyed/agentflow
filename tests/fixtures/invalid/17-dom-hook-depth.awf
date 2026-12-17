@@ -1,0 +1,13 @@
+AGENT Bot;
+TASK Ping WITH Bot;
+TASK Pong WITH Bot;
+
+AFTER Ping SUCCESS {
+    RUN Pong;
+}
+
+AFTER Pong SUCCESS {
+    RUN Ping;
+}
+
+RUN Ping;

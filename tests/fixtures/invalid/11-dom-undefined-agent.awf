@@ -1,0 +1,2 @@
+AGENT Researcher;
+TASK GenerateReport WITH GhostWriter;
