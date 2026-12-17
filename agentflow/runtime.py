@@ -212,23 +212,15 @@ class ExecutionResult:
         return len(self.diagnostics) == 0
 
 
-def format_trace(trace: tuple[TraceEvent, ...]) -> str:
-    """Format an ordered execution trace as deterministic human-readable lines."""
-    lines: list[str] = ["--- EXECUTION TRACE ---"]
-    for event in trace:
-        lines.append(f"[{event.seq:03d}] {event.kind}: {event.message}")
-    return "\n".join(lines)
+# ----------------------------------------------------------------------
+# Trace and Summary Formatting
+# ----------------------------------------------------------------------
+#
+# The formatting itself lives in ``agentflow.reporting`` so that the engine and
+# the presentation stay separate. They are re-exported here because earlier
+# modules and tests import them from this module.
 
-
-def format_summary(result: ExecutionResult) -> str:
-    """Format a concise final execution summary for CLI --run output."""
-    succeeded = sum(1 for t in result.tasks.values() if t.status == "SUCCESS")
-    failed = sum(1 for t in result.tasks.values() if t.status == "FAILED")
-    pending = sum(1 for t in result.tasks.values() if t.status == "PENDING")
-    return (
-        f"[Workflow Summary] status={result.workflow_status} "
-        f"tasks={len(result.tasks)} (succeeded={succeeded}, failed={failed}, pending={pending})"
-    )
+from agentflow.reporting import format_summary, format_trace  # noqa: E402
 
 
 # ----------------------------------------------------------------------

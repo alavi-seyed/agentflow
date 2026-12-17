@@ -11,7 +11,8 @@ from agentflow.ast import format_ast
 from agentflow.diagnostics import render_diagnostic
 from agentflow.lexer import tokenize
 from agentflow.parser import parse_tokens
-from agentflow.runtime import execute, format_summary, format_trace
+from agentflow.reporting import format_summary, format_trace
+from agentflow.runtime import execute
 from agentflow.semantics import analyze
 from agentflow.tokens import Token
 from agentflow.visualization import render_dot, render_mermaid

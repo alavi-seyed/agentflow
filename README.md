@@ -1,4 +1,4 @@
-# AgentFlow (`.awf`)
+﻿# AgentFlow (`.awf`)
 
 زبان دامنه‌محور برای تعریف و **اجرای** گردش‌کارهای چندعاملی.
 
@@ -121,7 +121,7 @@ EXECUTE WORKFLOW;
 ## تست‌ها
 
 ```powershell
-python -m pytest -q        # ۱۱۳ تست
+python -m pytest -q        # ۱۱۸ تست
 python -m mypy --strict agentflow
 python tools/verify_fixtures.py   # ۱۸/۱۸ فیکسچر با کد درست
 ```
